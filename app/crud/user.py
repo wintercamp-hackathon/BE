@@ -1,30 +1,14 @@
 from sqlalchemy.orm import Session
-from app.models.user import User, Pos, Worker
+from app.models.user import User, Pos
 from app.schemas.user import UserCreate
 from app.schemas.pos import UploadPos
 from app.schemas.user import UserLogin
 
-def get_workers(db: Session):
-    results = db.query(
-        Worker.id,
-        User.name.label("worker_name"),
-        Worker.status,
-        Worker.final_work
-    ).join(User, Worker.id == User.id).all()
-    
-    return results
-
-def create_worker_from_user(db: Session, user_id: int):
-    db_worker = Worker(id=user_id, status=False)
-    db.add(db_worker)
-    db.commit()
-    db.refresh(db_worker)
-    return db_worker
 
 def create_user(db: Session, user: UserCreate):
     db_user = User(
-        password=user.password,
-        name=user.name
+        name=user.name,
+        password=user.password
     )
     db.add(db_user)
     db.commit()
@@ -63,16 +47,3 @@ def delete_pos(db: Session, pos_id: int):
 
 def get_heatmap(db: Session):
     return db.query(Pos).all()
-
-def get_workers(db: Session):
-    return db.query(Worker).all()
-
-def update_status(db: Session, worker_id: int, status: bool):
-    worker = db.query(Worker).filter(Worker.id == worker_id).first()
-    if not worker:
-        return None
-    
-    worker.status = status
-    db.commit()
-    db.refresh(worker)
-    return worker

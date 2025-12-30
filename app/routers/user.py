@@ -9,7 +9,7 @@ from app.schemas.pos import UploadPos, HeatMapPoint
 from app.schemas.worker import WorkerResponse
 from app.models.user import User
 
-router = APIRouter(prefix="/api/v1")
+router = APIRouter()
 
 
 #User 관련
@@ -40,24 +40,3 @@ def remove_location(pos_id: int, db: Session = Depends(get_db)):
     if not deleted_pos:
         raise HTTPException(status_code=404, detail="해당 좌표를 찾을 수 없습니다.")
     return {"message": "삭제 완료", "id": pos_id}
-
-
-#Worker 관련
-@router.get("/workers/", response_model=List[WorkerResponse], tags=["Workers"])
-def read_workers(db: Session = Depends(get_db)):
-    return crud_user.get_workers(db=db)
-
-@router.post("/workers/{user_id}", tags=["Workers"])
-def register_worker(user_id: int, db: Session = Depends(get_db)):
-    from app.models.user import Worker
-    existing_worker = db.query(Worker).filter(Worker.id == user_id).first()
-    if existing_worker:
-        raise HTTPException(status_code=400, detail="이미 등록된 작업자입니다.")
-    return crud_user.create_worker_from_user(db=db, user_id=user_id)
-
-@router.patch("/workers/{worker_id}/status", tags=["Workers"])
-def update_worker_active_status(worker_id: int, status: bool, db: Session = Depends(get_db)):
-    updated_worker = crud_user.update_worker_status(db=db, worker_id=worker_id, status=status)
-    if not updated_worker:
-        raise HTTPException(status_code=404, detail="작업자를 찾을 수 없습니다.")
-    return updated_worker

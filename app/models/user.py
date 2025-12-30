@@ -9,13 +9,6 @@ class User(Base):
     password = Column(String, nullable=False)
     worker_profile = relationship("Worker", back_populates="user", uselist=False)
 
-class Worker(Base):
-    __tablename__ = "workers"
-    id = Column(Integer, ForeignKey("users.id"), primary_key=True)
-    final_work = Column(DateTime)
-    status = Column(Boolean, default=False)
-    user = relationship("User", back_populates="worker_profile")
-
 class Pos(Base):
     __tablename__ = "pos"
 
