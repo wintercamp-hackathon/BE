@@ -28,10 +28,12 @@ def authenticate_user(db: Session, user_data: UserLogin):
 
 def create_pos(db: Session, pos: UploadPos):
     db_pos = Pos(
+        spot_name=pos.spot_name,
         x_pos=pos.x_pos,
         y_pos=pos.y_pos,
         address=pos.address,
-        level=0
+        pos_explain=pos.pos_explain,
+        memo=pos.memo
     )
     db.add(db_pos)
     db.commit()

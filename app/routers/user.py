@@ -6,7 +6,6 @@ from app.db import get_db
 from app.crud import user as crud_user
 from app.schemas.user import UserCreate, UserResponse, UserLogin
 from app.schemas.pos import UploadPos, HeatMapPoint
-from app.schemas.worker import WorkerResponse
 from app.models.user import User
 
 router = APIRouter()
